@@ -1,0 +1,241 @@
+import { useState } from 'react';
+
+interface Ghat {
+  id: number;
+  name: string;
+  bank: 'Rajamahendravaram' | 'Kovvur';
+  type: 'Reserved' | 'Open';
+  capacity: number;
+  booked: number;
+  parking: string;
+}
+
+interface PassRecord {
+  passId: string;
+  pilgrimName: string;
+  phone: string;
+  originCity: string;
+  highwayCorridor: string;
+  vehicleNumber: string;
+  groupSize: number;
+  travelDate: string;
+  assignedGhat: string;
+  bank: string;
+  assignedParking: string;
+  badgeColor: string;
+  badgeLabel: string;
+}
+
+const INITIAL_GHATS: Ghat[] = [
+  { id: 1, name: 'Pushkar Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 15000, booked: 11200, parking: 'P1 - Arts College Ground' },
+  { id: 2, name: 'Kotilingala Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 18000, booked: 13400, parking: 'P2 - VL Puram Hub' },
+  { id: 3, name: 'Markandeya Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 8000, booked: 3100, parking: 'P3 - Kambala Cheruvu' },
+  { id: 4, name: 'Saraswati Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 9000, booked: 3800, parking: 'P4 - Danavaipeta Zone' },
+  { id: 5, name: 'Gowthami Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 10000, booked: 4200, parking: 'P5 - Morampudi Junction' },
+  { id: 6, name: 'Kovvur Gosapada Ghat', bank: 'Kovvur', type: 'Reserved', capacity: 12000, booked: 4900, parking: 'K1 - Kovvur Toll Plaza Bay' },
+  { id: 7, name: 'Padmavathi Ghat', bank: 'Rajamahendravaram', type: 'Open', capacity: 10000, booked: 6500, parking: 'Open Walk-In Zone A' },
+  { id: 8, name: 'VIP - VVIP Ghat', bank: 'Rajamahendravaram', type: 'Open', capacity: 7000, booked: 4100, parking: 'Open Walk-In Zone B' },
+];
+
+const DAY}BADGES: Record<string, { color: string; label: string }> = {
+  '2027-06-26': { color: '#16A34A', label: 'EMERALD GREEN - DAY 1 OPENING' },
+  '2027-06-27': { color: '#2563EB', label: 'ROYAL BLUE - DAY 2 SNANAM'},
+  '2027-06-28': { color: '#D97706', label: 'SAFFRON AMBER - DAY 3 PEAK' },
+  '2027-06-29': { color: '#7C3AAD', label: 'TEMPLE VIOLET - DAY 4 SNANAM' },
+};
+
+export default function App() {
+  const [tab, setTab] = useState<'pilgrim' | 'police'>('pilgrim');
+  const [ghats, setGhats] = useState<Ghat[]>(INITIAL_GHATS);
+  const [bookings, setBookings] = useState<PassRecord[]>([]);
+  const [passCard, setPassCard] = useState<PassRecord | null>(null);
+  const [form, setForm] = useState({
+    pilgrimName: '',
+    phone: '',
+    originCity: 'Hyderabad',
+    highwayCorridor: 'NH-65 to NH-16 (Hyderabad - Vijayawada - RJY)',
+    vehicleNumber: '',
+    groupSize: 4,
+    travelDate: '2027-06-28',
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const reserved = ghats.filter((g) => g.type === 'Reserved');
+    const bestGhat = reserved.reduce((min, g) =>
+      g.booked / g.capacity < min.booked / min.capacity ? g : min
+    );
+
+    const groupCount = Math.max(1, Number(form.groupSize));
+    setGhats((prev) =>
+      prev.map((g) => (g.id === bestGhat.id ? { ...g, booked: g.booked + groupCount } : g))
+    );
+
+    const badge = DAY_BADGES[form.travelDate] || { color: '#0D9488', label: 'GODAVARI TEAL PASS' };
+    const newPass: PassRecord = {
+      passId: 'GM27-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
+      pilgrimName: form.pilgrimName,
+      phone: form.phone,
+      originCity: form.originCity,
+      highwayCorridor: form.highwayCorridor,
+      vehicleNumber: form.vehicleNumber.toUpperCase(),
+      groupSize: groupCount,
+      travelDate: form.travelDate,
+      assignedGhat: bestGhat.name,
+      bank: bestGhat.bank,
+      assignedParking: bestGhat.parking,
+      badgeColor: badge.color,
+      badgeLabel: badge.label,
+    };
+
+    setPassCard(newPass);
+    setBookings((prev) => [newPass, ...prev]);
+  };
+
+  const totalHeadcount = ghats.reduce((sum, g) => sum + g.booked, 0);
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="bg-amber-900 text-white px-6 py-4 shadow">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-xl font-bold">Godavari Mahotsavam 2027 - Smart-Pass and Crowd Radar</h1>
+            <p className="text-xs text-amber-200">June 26 to July 7, 2027 - Jamaundry and Kovvur (33-Ghat Load Balancer)</p>
+          </div>
+          <div className="flex gap-2">
+            <button onClick={() => setTab('pilgrim')} className={`px-4 py-2 rounded text-sm font-semibold cursor-pointer ${tab === 'pilgrim' ? 'bg-amber-500 text-slate-950' : 'bg-amber-800 hover:bg-amber-700'}`}>Pilgrim Smart-Pass Portal</button>
+            <button onClick={() => setTab('police')} className={`px-4 py-2 rounded text-sm font-semibold cursor-pointer ${tab === 'police' ? 'bg-amber-500 text-slate-950' : 'bg-amber-800 hover:bg-amber-700'}`}>Police and RQC Command Center</button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto p-6">
+        {tab === 'pilgrim' ? (
+          <div className="grid md:grid-cols-2 gap-8">
+            <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow border space-y-4">
+              <h2 className="text-lg font-bold text-amber-900">Pre-Arrival Travel and Ghat Allocation</h2>
+              <p className="text-xs text-slate-600">Voluntary registration assigns the least-crowded reserved ghat and closest parking zone - zero mobile signal required at the ghat gate.</p>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1">Primary Pilgrim Name</label>
+                <input required placeholder="e.g., Srinivas Rao" className="w-full border rounded px-3 py-2 text-sm" value={form.pilgrimName} onChange={(e) => setForm({ ...form, pilgrimName: e.target.value })} />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Mobile Number</label>
+                  <input required placeholder="9876543210" className="w-full border rounded px-3 py-2 text-sm" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Family / Group Size</label>
+                  <input type="number" min={1} max={50} required className="w-full border rounded px-3 py-2 text-sm" value={form.groupSize} onChange={(e) => setForm({ ...form, groupSize: Number(e.target.value) })} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Origin City</label>
+                  <input required className="w-full border rounded px-3 py-2 text-sm" value={form.originCity} onChange={(e) => setForm({ ...form, originCity: e.target.value })} />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold mb-1">Vehicle Number / Mode</label>
+                  <input required placeholder="TS09AB1234 or APSRTC" className="w-full border rounded px-3 py-2 text-sm" value={form.vehicleNumber} onChange={(e) => setForm({ ...form, vehicleNumber: e.target.value })} />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1">Highway Corridor</label>
+                <select className="w-full border rounded px-3 py-2 text-sm" value={form.highwayCorridor} onChange={(e) => setForm({ ...form, highwayCorridor: e.target.value })}>
+                  <option>NH-65 to NH-16 (Hyderabad - Vijayawada - RJY)</option>
+                  <option>NH-16 North (Visakhapatnam - Tuni - RJY)</option>
+                  <option>NH-216 Coastal (Kakinada - Amalapuram - RJY)</option>
+                  <option>APSRTC Special Pilgrim Bus / Indian Railways</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold mb-1">Snanam Date</label>
+                <select className="w-full border rounded px-3 py-2 text-sm" value={form.travelDate} onChange={(e) => setForm({ ...form, travelDate: e.target.value })}>
+                  <option value="2027-06-26">June 26, 2027 (Day 1)</option>
+                  <option value="2027-06-27">June 27, 2027 (Day 2)</option>
+                  <option value="2027-06-28">June 28, 2027 (Day 3 - Peak)</option>
+                  <option value="2027-06-29">June 29, 2027 (Day 4)</option>
+                </select>
+              </div>
+
+              <button type="submit" className="w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-2.5 rounded-lg text-sm cursor-pointer">Generate Offline Visual Smart-Pass</button>
+            </form>
+
+            <div>
+              {passCard ? (
+                <div className="rounded-xl overflow-hidden shadow-lg border-2 border-slate-900 bg-white">
+                  <div style={{ backgroundColor: passCard.badgeColor }} className="p-4 text-white text-center">
+                    <p className="text-xs uppercase tracking-widest font-bold">Zero-Network Gate Visual Pass</p>
+                    <h3 className="text-lg font-extrabold mt-1">{passCard.badgeLabel}</h3>
+                  </div>
+                  <div className="p-6 space-y-3 text-sm">
+                    <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Pass ID</span><span className="font-mono font-bold">{passCard.passId}</span></div>
+                    <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Assigned Ghat</span><span className="font-bold text-amber-900">{passCard.assignedGhat} ({passCard.bank})</span></div>
+                    <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Allocated Parking</span><span className="font-semibold">{passCard.assignedParking}</span></div>
+                    <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Pilgrim and Group</span><span>{passCard.pilgrimName} ({passCard.groupSize} Members)</span></div>
+                    <div className="flex justify-between"><span className="text-slate-500">Vehicle / Date</span><span>{passCard.vehicleNumber} - {passCard.travelDate}</span></div>
+                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">Show this color-coded screen or screenshot at the ghat barricade - no mobile internet required for 1-second police verification.</div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-full flex items-center justify-center border-2 border-dashed rounded-xl p-8 text-center text-slate-500 text-sm">Submit a sample family journey on the left to test automatic ghat load-balancing and offline visual badge generation.</div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-white p-4 rounded-xl border shadow-sm"><p className="text-xs text-slate-500">Forecasted Pilgrim Headcount</p><p className="text-2xl font-bold text-amber-900 mt-1">{totalHeadcount.toLocaleString()}</p></div>
+              <div className="bg-white p-4 rounded-xl border shadow-sm"><p className="text-xs text-slate-500">Ghat Load-Balancing Mode</p><p className="text-base font-bold text-emerald-700 mt-1">Auto-Routing to Lowest Density</p></div>
+              <div className="bg-white p-4 rounded-xl border shadow-sm"><p className="text-xs text-slate-500">Gate Verification Protocol</p><p className="text-base font-bold text-slate-800 mt-1">1-Sec Offline Color Badge</p></div>
+            </div>
+
+            <div className="bg-white p-6 rounded-xl border shadow-sm">
+              <h2 className="text-lg font-bold mb-4">Live Ghat Capacity and Auto-Balancing Status</h2>
+              <div className="grid md:grid-cols-2 gap-4">
+                {ghats.map((g) => {
+                  const pct = Math.round((g.booked / g.capacity) * 100);
+                  return (
+                    <div key={g.id} className="border rounded-lg p-3">
+                      <div className="flex justify-between text-sm font-semibold">
+                        <span>{g.name} ({g.bank})</span>
+                        <span className="{`px-2 py-0.5 rounded text-xs ${g.type === 'Reserved' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{g.type}</span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1">Parking: {g.parking}</p>
+                      <div className="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+                        <div className="{`h-full ${pct > 75 ? 'bg-red-600' : pct > 50 ? 'bg-amber-500' : 'bg-emerald-600'}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+                      </div>
+                      <p className="text-xs text-right mt-1 font-mono">{g.booked.toLocaleString()} / {g.capacity.toLocaleString()} ({pct}%)</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {bookings.length > 0 && (
+              <div className="bg-white p-6 rounded-xl border shadow-sm">
+                <h3 className="text-base font-bold mb-3">Recent Pre-Arrival Surge Registrations</h3>
+                <div className="space-y-2">
+                  {bookings.map((b) => (
+                    <div key={b.passId} className="flex flex-wrap justify-between border-b pb-2 text-xs">
+                      <span className="font-mono font-bold">{b.passId}</span>
+                      <span>{b.pilgrimName} ({b.groupSize})</span>
+                      <span>{b.highwayCorridor}</span>
+                      <span>{b.vehicleNumber}</span>
+                      <span className="font-semibold text-amber-900">{b.assignedGhat}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
