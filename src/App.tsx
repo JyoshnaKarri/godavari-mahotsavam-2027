@@ -37,7 +37,7 @@ const INITIAL_GHATS: Ghat[] = [
   { id: 8, name: 'VIP - VVIP Ghat', bank: 'Rajamahendravaram', type: 'Open', capacity: 7000, booked: 4100, parking: 'Open Walk-In Zone B' },
 ];
 
-const DAY}BADGES: Record<string, { color: string; label: string }> = {
+const DAY_BADGES: Record<string, { color: string; label: string }> = {
   '2027-06-26': { color: '#16A34A', label: 'EMERALD GREEN - DAY 1 OPENING' },
   '2027-06-27': { color: '#2563EB', label: 'ROYAL BLUE - DAY 2 SNANAM'},
   '2027-06-28': { color: '#D97706', label: 'SAFFRON AMBER - DAY 3 PEAK' },
