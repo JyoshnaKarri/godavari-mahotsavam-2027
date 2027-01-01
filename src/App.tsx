@@ -204,11 +204,11 @@ export default function App() {
                     <div key={g.id} className="border rounded-lg p-3">
                       <div className="flex justify-between text-sm font-semibold">
                         <span>{g.name} ({g.bank})</span>
-                        <span className="{`px-2 py-0.5 rounded text-xs ${g.type === 'Reserved' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{g.type}</span>
+                        <span className={`px-2 py-0.5 rounded text-xs ${g.type === 'Reserved' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-700'}`}>{g.type}</span>
                       </div>
                       <p className="text-xs text-slate-500 mt-1">Parking: {g.parking}</p>
                       <div className="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
-                        <div className="{`h-full ${pct > 75 ? 'bg-red-600' : pct > 50 ? 'bg-amber-500' : 'bg-emerald-600'}`} style={{ width: `${Math.min(pct, 100)}%` }} />
+                        <div className={`h-full ${pct > 75 ? 'bg-red-600' : pct > 50 ? 'bg-amber-500' : 'bg-emerald-600'}`} style={{ width: `${Math.min(pct, 100)}%` }} />
                       </div>
                       <p className="text-xs text-right mt-1 font-mono">{g.booked.toLocaleString()} / {g.capacity.toLocaleString()} ({pct}%)</p>
                     </div>
