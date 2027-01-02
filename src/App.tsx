@@ -199,7 +199,7 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-2">
                       <a
-                        href={"https://" + "https://whatsapp.com" + passCard.phone.replace(/\D/g, "").slice(-10) + "&text=" + encodeURIComponent("Godavari Mahotsavam 2027 Smart-Pass\nPass ID: " + passCard.passId + "\nPilgrim: " + passCard.pilgrimName + " (" + passCard.groupSize + " Members)\nAssigned Ghat: " + passCard.assignedGhat + "\nParking: " + passCard.assignedParking + "\nDate: " + passCard.travelDate)} target="_blank"
+                        href={"https://whatsapp.com" + passCard.phone.replace(/\D/g, "").slice(-10) + "&text=" + encodeURIComponent("Godavari Mahotsavam 2027 Smart-Pass\nPass ID: " + passCard.passId + "\nPilgrim: " + passCard.pilgrimName + " (" + passCard.groupSize + " Members)\nAssigned Ghat: " + passCard.assignedGhat + "\nParking: " + passCard.assignedParking + "\nDate: " + passCard.travelDate)} target="_blank"
                         rel="noreferrer"
                         className="bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2 px-3 rounded-lg text-xs"
                       >
