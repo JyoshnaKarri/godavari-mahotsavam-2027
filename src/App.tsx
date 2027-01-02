@@ -38,10 +38,18 @@ const INITIAL_GHATS: Ghat[] = [
 ];
 
 const DAY_BADGES: Record<string, { color: string; label: string }> = {
-  '2027-06-26': { color: '#16A34A', label: 'EMERALD GREEN - DAY 1 OPENING' },
-  '2027-06-27': { color: '#2563EB', label: 'ROYAL BLUE - DAY 2 SNANAM'},
-  '2027-06-28': { color: '#D97706', label: 'SAFFRON AMBER - DAY 3 PEAK' },
-  '2027-06-29': { color: '#7C3AAD', label: 'TEMPLE VIOLET - DAY 4 SNANAM' },
+  '2027-06-26': { color: '#16A34A', label: 'EMERALD GREEN - DAY 1 (JUNE 26 OPENING)' },
+  '2027-06-27': { color: '#2563EB', label: 'ROYAL BLUE - DAY 2 (JUNE 27)' },
+  '2027-06-28': { color: '#D97706', label: 'SAFFRON AMBER - DAY 3 (JUNE 28 PEAK)' },
+  '2027-06-29': { color: '#7C3AED', label: 'TEMPLE VIOLET - DAY 4 (JUNE 29)' },
+  '2027-06-30': { color: '#0D9488', label: 'GODAVARI TEAL - DAY 5 (JUNE 30)' },
+  '2027-07-01': { color: '#DC2626', label: 'VERMILION RED - DAY 6 (JULY 1)' },
+  '2027-07-02': { color: '#4F46E5', label: 'INDIGO BLUE - DAY 7 (JULY 2)' },
+  '2027-07-03': { color: '#059669', label: 'JADE GREEN - DAY 8 (JULY 3)' },
+  '2027-07-04': { color: '#B45309', label: 'MARIGOLD GOLD - DAY 9 (JULY 4)' },
+  '2027-07-05': { color: '#9333EA', label: 'ROYAL PURPLE - DAY 10 (JULY 5)' },
+  '2027-07-06': { color: '#0284C7', label: 'RIVER CYAN - DAY 11 (JULY 6)' },
+  '2027-07-07': { color: '#BE123C', label: 'CRIMSON ROSE - DAY 12 (JULY 7 CLOSING)' },
 };
 
 export default function App() {
@@ -156,10 +164,18 @@ export default function App() {
               <div>
                 <label className="block text-xs font-semibold mb-1">Snanam Date</label>
                 <select className="w-full border rounded px-3 py-2 text-sm" value={form.travelDate} onChange={(e) => setForm({ ...form, travelDate: e.target.value })}>
-                  <option value="2027-06-26">June 26, 2027 (Day 1)</option>
+                  <option value="2027-06-26">June 26, 2027 (Day 1 - Opening)</option>
                   <option value="2027-06-27">June 27, 2027 (Day 2)</option>
                   <option value="2027-06-28">June 28, 2027 (Day 3 - Peak)</option>
                   <option value="2027-06-29">June 29, 2027 (Day 4)</option>
+                  <option value="2027-06-30">June 30, 2027 (Day 5)</option>
+                  <option value="2027-07-01">July 1, 2027 (Day 6)</option>
+                  <option value="2027-07-02">July 2, 2027 (Day 7)</option>
+                  <option value="2027-07-03">July 3, 2027 (Day 8)</option>
+                  <option value="2027-07-04">July 4, 2027 (Day 9)</option>
+                  <option value="2027-07-05">July 5, 2027 (Day 10)</option>
+                  <option value="2027-07-06">July 6, 2027 (Day 11)</option>
+                  <option value="2027-07-07">July 7, 2027 (Day 12 - Closing)</option>
                 </select>
               </div>
 
@@ -183,16 +199,7 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-2">
                       <a
-                        href={`https://wa.me/91${passCard.phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
-                          `Godavari Mahotsavam 2027 Smart-Pass Confirmed\n` +
-                          `Pass ID: ${passCard.passId}\n` +
-                          `Pilgrim: ${passCard.pilgrimName} (${passCard.groupSize} Members)\n` +
-                          `Assigned Ghat: ${passCard.assignedGhat} (${passCard.bank})\n` +
-                          `Parking Zone: ${passCard.assignedParking}\n` +
-                          `Snanam Date: ${passCard.travelDate}\n` +
-                          `Gate Badge: ${passCard.badgeLabel}`
-                        )}`}
-                        target="_blank"
+                        href={"https://" + "https://whatsapp.com" + passCard.phone.replace(/\D/g, "").slice(-10) + "&text=" + encodeURIComponent("Godavari Mahotsavam 2027 Smart-Pass\nPass ID: " + passCard.passId + "\nPilgrim: " + passCard.pilgrimName + " (" + passCard.groupSize + " Members)\nAssigned Ghat: " + passCard.assignedGhat + "\nParking: " + passCard.assignedParking + "\nDate: " + passCard.travelDate)} target="_blank"
                         rel="noreferrer"
                         className="bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2 px-3 rounded-lg text-xs"
                       >
