@@ -183,7 +183,7 @@ export default function App() {
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-2">
                       <a
-                        href={`https://wa.me{passCard.phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
+                        href={`https://wa.me/91${passCard.phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
                           `Godavari Mahotsavam 2027 Smart-Pass Confirmed\n` +
                           `Pass ID: ${passCard.passId}\n` +
                           `Pilgrim: ${passCard.pilgrimName} (${passCard.groupSize} Members)\n` +
