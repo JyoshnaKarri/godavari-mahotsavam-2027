@@ -31,6 +31,17 @@ interface PassRecord {
   badgeLabel: string;
 }
 
+const GHAT_COORDS: Record<string, [number, number]> = {
+  'Pushkar Ghat': [17.0051, 81.7712],
+  'Kotilingala Ghat': [17.0124, 81.7689],
+  'Markandeya Ghat': [17.0018, 81.7725],
+  'Saraswati Ghat': [16.9985, 81.7741],
+  'Gowthami Ghat': [16.9932, 81.7768],
+  'Kovvur Gosapada Ghat': [17.0112, 81.7315],
+  'Padmavathi Ghat': [17.0082, 81.7701],
+  'VIP / VVIP Ghat': [17.0065, 81.7708],
+};
+
 const INITIAL_GHATS: Ghat[] = [
   { id: 1, name: 'Pushkar Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 15000, booked: 11200, parking: 'P1 - Arts College Ground' },
   { id: 2, name: 'Kotilingala Ghat', bank: 'Rajamahendravaram', type: 'Reserved', capacity: 18000, booked: 13400, parking: 'P2 - VL Puram Hub' },
@@ -112,7 +123,7 @@ export default function App() {
       setEmailStatus('Pass confirmed! Add your free EmailJS keys in src/App.tsx to auto-send to ' + newPass.email);
     } else {
       setEmailStatus('Sending confirmation email to ' + newPass.email + '...');
-      fetch('https://emailjs.com', {
+      fetch('https://api.emailjs.com/api/v1.0/email/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -237,6 +248,23 @@ export default function App() {
                       </div>
                     )}
                     <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">Show this color-coded screen or screenshot at the ghat barricade - no mobile internet required for 1-second police verification.
+                    </div>
+                                        <div className="space-y-2 pt-2">
+                      <p className="text-xs font-bold text-slate-700">Live Ghat Location &amp; Route ({passCard.originCity} to {passCard.assignedGhat})</p>
+                      <iframe
+                        title="Assigned Ghat Live Map"
+                        className="w-full h-44 rounded-lg border"
+                        loading="lazy"
+                        src={`https://openstreetmap.org{(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) - 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) - 0.008},${(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) + 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) + 0.008}&layer=mapnik&marker=${GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051},${GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712}`}
+                      />
+                      <a
+                        href={"https://google.com" + encodeURIComponent(passCard.originCity) + "&destination=" + encodeURIComponent(passCard.assignedGhat + ", " + passCard.bank + ", Andhra Pradesh")}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-2 px-3 rounded-lg text-xs"
+                      >
+                        Open Live Route Map ({passCard.originCity} to {passCard.assignedGhat})
+                      </a>
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-2">
                       <a
