@@ -1,5 +1,9 @@
 import { useState } from 'react';
 
+const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+
 interface Ghat {
   id: number;
   name: string;
@@ -13,6 +17,7 @@ interface Ghat {
 interface PassRecord {
   passId: string;
   pilgrimName: string;
+  email: string;
   phone: string;
   originCity: string;
   highwayCorridor: string;
@@ -57,8 +62,10 @@ export default function App() {
   const [ghats, setGhats] = useState<Ghat[]>(INITIAL_GHATS);
   const [bookings, setBookings] = useState<PassRecord[]>([]);
   const [passCard, setPassCard] = useState<PassRecord | null>(null);
+  const [emailStatus, setEmailStatus] = useState<string>('');
   const [form, setForm] = useState({
     pilgrimName: '',
+    email: '',
     phone: '',
     originCity: 'Hyderabad',
     highwayCorridor: 'NH-65 to NH-16 (Hyderabad - Vijayawada - RJY)',
@@ -83,6 +90,7 @@ export default function App() {
     const newPass: PassRecord = {
       passId: 'GM27-' + Math.random().toString(36).substring(2, 8).toUpperCase(),
       pilgrimName: form.pilgrimName,
+      email: form.email,
       phone: form.phone,
       originCity: form.originCity,
       highwayCorridor: form.highwayCorridor,
@@ -98,6 +106,34 @@ export default function App() {
 
     setPassCard(newPass);
     setBookings((prev) => [newPass, ...prev]);
+    if (!newPass.email) {
+      setEmailStatus('Your registration is confirmed! Here are the details — save or screenshot this visual pass for 1-second offline gate entry.');
+    } else if (EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') {
+      setEmailStatus('Pass confirmed! Add your free EmailJS keys in src/App.tsx to auto-send to ' + newPass.email);
+    } else {
+      setEmailStatus('Sending confirmation email to ' + newPass.email + '...');
+      fetch('https://emailjs.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          service_id: EMAILJS_SERVICE_ID,
+          template_id: EMAILJS_TEMPLATE_ID,
+          user_id: EMAILJS_PUBLIC_KEY,
+          template_params: {
+            to_email: newPass.email,
+            pass_id: newPass.passId,
+            pilgrim_name: newPass.pilgrimName,
+            group_size: newPass.groupSize,
+            assigned_ghat: newPass.assignedGhat,
+            bank: newPass.bank,
+            assigned_parking: newPass.assignedParking,
+            travel_date: newPass.travelDate,
+            vehicle_number: newPass.vehicleNumber,
+            badge_label: newPass.badgeLabel
+          }
+        })
+      }).then(r => setEmailStatus(r.ok ? 'Confirmation email sent to ' + newPass.email + '!' : 'EmailJS key check needed.'));
+    }
   };
 
   const totalHeadcount = ghats.reduce((sum, g) => sum + g.booked, 0);
@@ -195,6 +231,11 @@ export default function App() {
                     <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Allocated Parking</span><span className="font-semibold">{passCard.assignedParking}</span></div>
                     <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Pilgrim and Group</span><span>{passCard.pilgrimName} ({passCard.groupSize} Members)</span></div>
                     <div className="flex justify-between"><span className="text-slate-500">Vehicle / Date</span><span>{passCard.vehicleNumber} - {passCard.travelDate}</span></div>
+                    {emailStatus && (
+                      <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-900 font-medium">
+                        {emailStatus}
+                      </div>
+                    )}
                     <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">Show this color-coded screen or screenshot at the ghat barricade - no mobile internet required for 1-second police verification.
                     </div>
                     <div className="grid grid-cols-2 gap-2 pt-2">
