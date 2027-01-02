@@ -255,10 +255,10 @@ export default function App() {
                         title="Assigned Ghat Live Map"
                         className="w-full h-44 rounded-lg border"
                         loading="lazy"
-                        src={`https://openstreetmap.org{(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) - 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) - 0.008},${(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) + 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) + 0.008}&layer=mapnik&marker=${GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051},${GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712}`}
+                        src={`https://www.openstreetmap.org/export/embed.html?bbox=${(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) - 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) - 0.008},${(GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712) + 0.012},${(GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051) + 0.008}&layer=mapnik&marker=${GHAT_COORDS[passCard.assignedGhat]?.[0] || 17.0051},${GHAT_COORDS[passCard.assignedGhat]?.[1] || 81.7712}`}
                       />
                       <a
-                        href={"https://google.com" + encodeURIComponent(passCard.originCity) + "&destination=" + encodeURIComponent(passCard.assignedGhat + ", " + passCard.bank + ", Andhra Pradesh")}
+                        href={"https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(passCard.originCity) + "&destination=" + encodeURIComponent(passCard.assignedGhat + ", " + passCard.bank + ", Andhra Pradesh")}
                         target="_blank"
                         rel="noreferrer"
                         className="block w-full bg-blue-600 hover:bg-blue-700 text-white text-center font-semibold py-2 px-3 rounded-lg text-xs"
