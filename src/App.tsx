@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
-const EMAILJS_SERVICE_ID = 'service_xxx';
-const EMAILJS_TEMPLATE_ID = 'template_xxx';
-const EMAILJS_PUBLIC_KEY = 'public_xxx';
+const EMAILJS_SERVICE_ID = 'service_vd57qe1';
+const EMAILJS_TEMPLATE_ID = 'template_9ifq44b';
+const EMAILJS_PUBLIC_KEY = 'cRBB3xHifEEJn7wsa';
 
 interface Ghat {
   id: number;
@@ -119,7 +119,7 @@ export default function App() {
     setBookings((prev) => [newPass, ...prev]);
     if (!newPass.email) {
       setEmailStatus('Your registration is confirmed! Here are the details — save or screenshot this visual pass for 1-second offline gate entry.');
-    } else if (EMAILJS_SERVICE_ID === 'service_xxx') {
+    } else if (EMAILJS_SERVICE_ID === 'service_vd57qe1') {
       setEmailStatus('Pass confirmed! Add your free EmailJS keys in src/App.tsx to auto-send to ' + newPass.email);
     } else {
       setEmailStatus('Sending confirmation email to ' + newPass.email + '...');
