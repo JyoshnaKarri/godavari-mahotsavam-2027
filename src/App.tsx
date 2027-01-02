@@ -179,7 +179,32 @@ export default function App() {
                     <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Allocated Parking</span><span className="font-semibold">{passCard.assignedParking}</span></div>
                     <div className="flex justify-between border-b pb-2"><span className="text-slate-500">Pilgrim and Group</span><span>{passCard.pilgrimName} ({passCard.groupSize} Members)</span></div>
                     <div className="flex justify-between"><span className="text-slate-500">Vehicle / Date</span><span>{passCard.vehicleNumber} - {passCard.travelDate}</span></div>
-                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">Show this color-coded screen or screenshot at the ghat barricade - no mobile internet required for 1-second police verification.</div>
+                    <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded text-xs text-amber-900">Show this color-coded screen or screenshot at the ghat barricade - no mobile internet required for 1-second police verification.
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 pt-2">
+                      <a
+                        href={`https://wa.me{passCard.phone.replace(/\D/g, '').slice(-10)}?text=${encodeURIComponent(
+                          `Godavari Mahotsavam 2027 Smart-Pass Confirmed\n` +
+                          `Pass ID: ${passCard.passId}\n` +
+                          `Pilgrim: ${passCard.pilgrimName} (${passCard.groupSize} Members)\n` +
+                          `Assigned Ghat: ${passCard.assignedGhat} (${passCard.bank})\n` +
+                          `Parking Zone: ${passCard.assignedParking}\n` +
+                          `Snanam Date: ${passCard.travelDate}\n` +
+                          `Gate Badge: ${passCard.badgeLabel}`
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2 px-3 rounded-lg text-xs"
+                      >
+                        Send to WhatsApp (Free)
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        className="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2 px-3 rounded-lg text-xs cursor-pointer"
+                      >
+                        Save / Print Pass
+                      </button></div>
                   </div>
                 </div>
               ) : (
