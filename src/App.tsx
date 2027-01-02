@@ -178,6 +178,14 @@ export default function App() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
+                  <label className="block text-xs font-semibold mb-1">Email (Optional - For Auto-Confirmation)</label>
+                  <input
+                    type="email"
+                    placeholder="Optional: pilgrim@gmail.com"
+                    className="w-full border rounded px-3 py-2 text-sm mb-3"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
                   <label className="block text-xs font-semibold mb-1">Mobile Number</label>
                   <input required placeholder="9876543210" className="w-full border rounded px-3 py-2 text-sm" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
                 </div>
